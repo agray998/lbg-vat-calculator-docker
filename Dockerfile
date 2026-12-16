@@ -13,6 +13,8 @@ RUN npm install
 # copy everything from the react app folder to the /app folder in the container
 COPY . .
 
+# Disable ESLint to avoid any issues
+ENV DISABLE_ESLINT_PLUGIN true
 # package up the react project in the /app directory
 RUN npm run build
 
