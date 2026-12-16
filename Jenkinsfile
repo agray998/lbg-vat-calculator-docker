@@ -10,8 +10,15 @@ pipeline{
                 steps{
                     script {
                         dockerImage = docker.build(registry)
+                        dockerImage.tag("${env.BUILD_NUMBER}")
                     }
                 }
+            }
+
+            stage('Analyse with Dive') {
+               steps {
+                   sh 'dive docker://${registry}:${BUILD_NUMBER}'
+               }
             }
 
             stage('Scan with Grype') {
