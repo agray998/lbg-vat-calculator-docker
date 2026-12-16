@@ -19,7 +19,7 @@ ENV DISABLE_ESLINT_PLUGIN true
 RUN npm run build
 
 # stage 2
-FROM nginx:1.23-alpine
+FROM nginx:alpine
 COPY --from=build /app/build /usr/share/nginx/html
 
 COPY nginx/nginx.conf /etc/nginx/conf./default.conf
