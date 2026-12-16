@@ -23,7 +23,7 @@ pipeline{
 
             stage('Scan with Grype') {
                steps {
-                   grype scanDest: "docker:${registry}:${BUILD_NUMBER}", repName: "scanResult.txt", autoInstall: true
+                   grypeScan scanDest: "docker:${registry}:${BUILD_NUMBER}", repName: "scanResult.txt", autoInstall: true
                }
             }
 
