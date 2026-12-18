@@ -19,6 +19,7 @@ spec:
     spec:
       containers:
       - image: {{ .Values.app.registry }}/agray998/vatcal:{{ .Values.app.version }}
+        imagePullPolicy: Always
         name: vatcal
         resources:
           requests:
